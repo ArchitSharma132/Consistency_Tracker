@@ -95,6 +95,7 @@ MIT
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0013-roman-to-integer](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0013-roman-to-integer/) | Easy |
+| [0070-climbing-stairs](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0070-climbing-stairs/) | Easy |
 | [3723-maximize-sum-of-squares-of-digits](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3723-maximize-sum-of-squares-of-digits/) | Medium |
 ## Greedy
 | Problem Name | Difficulty |
@@ -157,5 +158,10 @@ MIT
 ## Dynamic Programming
 | Problem Name | Difficulty |
 | ------- | ------- |
+| [0070-climbing-stairs](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0070-climbing-stairs/) | Easy |
 | [3693-climbing-stairs-ii](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3693-climbing-stairs-ii/) | Medium |
+## Memoization
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0070-climbing-stairs](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0070-climbing-stairs/) | Easy |
 <!---LeetCode Topics End-->
