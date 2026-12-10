@@ -84,6 +84,7 @@ MIT
 | ------- | ------- |
 | [1267-count-servers-that-communicate](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/1267-count-servers-that-communicate/) | Medium |
 | [2089-find-target-indices-after-sorting-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2089-find-target-indices-after-sorting-array/) | Easy |
+| [2295-replace-elements-in-an-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2295-replace-elements-in-an-array/) | Medium |
 | [2778-sum-of-squares-of-special-elements](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2778-sum-of-squares-of-special-elements/) | Easy |
 | [2913-subarrays-distinct-element-sum-of-squares-i](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2913-subarrays-distinct-element-sum-of-squares-i/) | Easy |
 | [3693-climbing-stairs-ii](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3693-climbing-stairs-ii/) | Medium |
@@ -105,6 +106,7 @@ MIT
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0013-roman-to-integer](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0013-roman-to-integer/) | Easy |
+| [2295-replace-elements-in-an-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2295-replace-elements-in-an-array/) | Medium |
 | [2913-subarrays-distinct-element-sum-of-squares-i](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2913-subarrays-distinct-element-sum-of-squares-i/) | Easy |
 ## Binary Indexed Tree
 | Problem Name | Difficulty |
@@ -164,4 +166,8 @@ MIT
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0070-climbing-stairs](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0070-climbing-stairs/) | Easy |
+## Simulation
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [2295-replace-elements-in-an-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2295-replace-elements-in-an-array/) | Medium |
 <!---LeetCode Topics End-->
