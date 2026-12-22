@@ -102,6 +102,7 @@ MIT
 ## Greedy
 | Problem Name | Difficulty |
 | ------- | ------- |
+| [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3545-minimum-deletions-for-at-most-k-distinct-characters/) | Easy |
 | [3723-maximize-sum-of-squares-of-digits](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3723-maximize-sum-of-squares-of-digits/) | Medium |
 ## Hash Table
 | Problem Name | Difficulty |
@@ -109,6 +110,7 @@ MIT
 | [0013-roman-to-integer](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0013-roman-to-integer/) | Easy |
 | [2295-replace-elements-in-an-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2295-replace-elements-in-an-array/) | Medium |
 | [2913-subarrays-distinct-element-sum-of-squares-i](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2913-subarrays-distinct-element-sum-of-squares-i/) | Easy |
+| [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3545-minimum-deletions-for-at-most-k-distinct-characters/) | Easy |
 ## Binary Indexed Tree
 | Problem Name | Difficulty |
 | ------- | ------- |
@@ -121,6 +123,7 @@ MIT
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0013-roman-to-integer](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0013-roman-to-integer/) | Easy |
+| [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3545-minimum-deletions-for-at-most-k-distinct-characters/) | Easy |
 | [3863-minimum-operations-to-sort-a-string](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3863-minimum-operations-to-sort-a-string/) | Medium |
 ## Binary Search
 | Problem Name | Difficulty |
@@ -130,6 +133,7 @@ MIT
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [2089-find-target-indices-after-sorting-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2089-find-target-indices-after-sorting-array/) | Easy |
+| [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3545-minimum-deletions-for-at-most-k-distinct-characters/) | Easy |
 ## Linked List
 | Problem Name | Difficulty |
 | ------- | ------- |
@@ -158,6 +162,7 @@ MIT
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [1267-count-servers-that-communicate](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/1267-count-servers-that-communicate/) | Medium |
+| [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3545-minimum-deletions-for-at-most-k-distinct-characters/) | Easy |
 ## Dynamic Programming
 | Problem Name | Difficulty |
 | ------- | ------- |
