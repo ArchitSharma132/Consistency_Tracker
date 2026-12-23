@@ -82,6 +82,7 @@ MIT
 ## Array
 | Problem Name | Difficulty |
 | ------- | ------- |
+| [0034-find-first-and-last-position-of-element-in-sorted-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0034-find-first-and-last-position-of-element-in-sorted-array/) | Medium |
 | [1267-count-servers-that-communicate](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/1267-count-servers-that-communicate/) | Medium |
 | [2089-find-target-indices-after-sorting-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2089-find-target-indices-after-sorting-array/) | Easy |
 | [2104-sum-of-subarray-ranges](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2104-sum-of-subarray-ranges/) | Medium |
@@ -128,6 +129,7 @@ MIT
 ## Binary Search
 | Problem Name | Difficulty |
 | ------- | ------- |
+| [0034-find-first-and-last-position-of-element-in-sorted-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0034-find-first-and-last-position-of-element-in-sorted-array/) | Medium |
 | [2089-find-target-indices-after-sorting-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2089-find-target-indices-after-sorting-array/) | Easy |
 ## Sorting
 | Problem Name | Difficulty |
