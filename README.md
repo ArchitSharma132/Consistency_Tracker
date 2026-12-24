@@ -99,6 +99,7 @@ MIT
 | ------- | ------- |
 | [0013-roman-to-integer](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0013-roman-to-integer/) | Easy |
 | [0070-climbing-stairs](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0070-climbing-stairs/) | Easy |
+| [0319-bulb-switcher](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0319-bulb-switcher/) | Medium |
 | [3723-maximize-sum-of-squares-of-digits](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3723-maximize-sum-of-squares-of-digits/) | Medium |
 ## Greedy
 | Problem Name | Difficulty |
@@ -186,4 +187,8 @@ MIT
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [2104-sum-of-subarray-ranges](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2104-sum-of-subarray-ranges/) | Medium |
+## Brainteaser
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0319-bulb-switcher](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0319-bulb-switcher/) | Medium |
 <!---LeetCode Topics End-->
