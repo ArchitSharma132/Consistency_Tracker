@@ -1,194 +1,128 @@
 # Portfolio Tracker
 
-A Chrome new-tab extension that turns your coding progress into heatmaps. Paste a profile link, and your GitHub, LeetCode and other activity shows up in a glass panel on every new tab.
+A Chrome extension that turns the browser's New Tab page into a personal progress dashboard. It can display contribution-style activity heatmaps for coding and productivity platforms, alongside configurable widgets and a music visualizer.
 
-Includes **Daily Planner**, a small companion extension whose completed days appear in the tracker as another heatmap.
-
+This project uses **Manifest V3** and vanilla HTML, CSS, and JavaScript. There is no build step or package installation required.
 
 ## Features
 
-- **Heatmaps per platform**, each with a current-streak counter. Scroll the panel to add as many platforms as you like.
-- **Paste a profile link.** The platform and username are detected automatically.
-- **Manual trackers** for any site that can't be synced. Click a square to log +1 for that day, shift-click to remove one.
-- **Customisable look:** light, dark or match-your-wallpaper theme, panel opacity and blur, font, heatmap range (3, 6 or 12 months) and your own wallpaper.
-- **Toolbar switch** to show or hide the panel without disabling the extension.
-- **Editable shortcuts** under the search bar (right-click one to remove it).
-- **Cached data**, refreshed every 30 minutes or with the ↻ button, so the page opens instantly.
+- **New Tab dashboard** — replaces Chrome's New Tab page with the Portfolio Tracker dashboard.
+- **Activity heatmaps** — connect supported coding platforms and view activity over time.
+- **Supported activity sources**:
+  - GitHub
+  - LeetCode
+  - Codeforces
+  - HackerRank
+  - CodeChef
+  - AtCoder
+  - Manual/custom entries
+- **Configurable widgets** — show or hide dashboard widgets, including the tracker, Daily Planner, search, shortcuts, quick links, link cards, clock, quotes, notes, timer, text, image, embed, and music visualizer widgets.
+- **Appearance settings** — choose Light, Dark, or Custom theme, adjust the custom accent, and choose a font.
+- **Popup controls** — manage widget visibility and music-visualizer options from the extension toolbar popup.
+- **Music visualizer** — optionally capture the active tab's audio and display frequency data in the visualizer widget.
+- **Local settings** — configuration is stored with `chrome.storage.local`.
 
-## Supported sites
+## Popup appearance
 
-| Site | What is counted | Source |
-| --- | --- | --- |
-| GitHub | Public contributions (private ones only if you enable them in your GitHub profile settings) | Profile contribution graph, with a public API as fallback |
-| LeetCode | Submissions per day, plus total solved | LeetCode GraphQL |
-| Codeforces | Accepted submissions | Official API |
-| HackerRank | Submissions | Public profile endpoint |
-| CodeChef | Submissions | Public profile page |
-| AtCoder | Accepted submissions | Community API (kenkoooo) |
-| Anything else | Whatever you log by hand | Manual tracker |
+The extension popup uses a soft glass / neumorphic design:
 
-> HackerRank, CodeChef and AtCoder rely on unofficial endpoints and may stop working if those sites change. A ⚠ on a card means the last sync failed; hover it to read the error.
+- Translucent, blurred panels and subtle borders.
+- Raised icon containers and tactile controls.
+- Restrained hover, pressed, expand/collapse, and toggle transitions.
+- Theme-aware styling:
+  - **Light:** cream, warm white, and soft beige shadows.
+  - **Dark:** graphite, grey, white, and black.
+  - **Custom:** uses the accent colour selected in the extension's appearance settings.
 
-## Install
+The popup follows the saved appearance and font settings used by the New Tab dashboard.
 
-1. Download or clone this repository.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the `portfolio-tracker` folder.
-4. Open a new tab, then click ⚙ and paste a profile link (for example `github.com/your-username`).
-5. Optional: upload your wallpaper under ⚙ → Wallpaper. Extensions can't read Chrome's theme image, so it needs uploading once.
+## Installation (Chrome)
 
-Chrome shows the extension's name in a footer bar on the new tab page. To hide it, right-click the bar and choose **Hide footer on New Tab page**.
+1. Download and extract the project ZIP.
+2. Open `chrome://extensions` in Chrome.
+3. Turn on **Developer mode**.
+4. Select **Load unpacked**.
+5. Choose the extracted `portfolio-tracker-updated` project folder — the folder containing `manifest.json`.
+6. Open a new tab to view the dashboard.
+7. Select the Portfolio Tracker toolbar icon to open the popup.
 
-## Daily Planner (optional)
+When installing an updated copy, open `chrome://extensions`, use the extension's **Reload** control, and refresh any open New Tab page.
 
-A simple daily checklist in a toolbar popup. A day counts as complete only when every task is ticked, and completed days show up in Portfolio Tracker as a "Daily Planner" heatmap.
+## First-time setup
 
-1. Load the `daily-planner` folder the same way as above.
-2. Copy the Portfolio Tracker's extension ID from its card on `chrome://extensions`.
-3. Paste it into the planner's **Tracker connection** box.
-4. Tick tasks. The heatmap updates in the tracker.
+1. Open a new tab.
+2. Open the dashboard's settings.
+3. Add the accounts or profile handles you want to track.
+4. Choose a theme and accent/font preferences.
+5. Arrange and configure the widgets you want to use.
 
-## Privacy
-
-There is no account, server or analytics. Your trackers, settings, tasks and wallpaper are stored in `chrome.storage.local` on your own machine. The only network requests go to the sites you track, listed under `host_permissions` in the manifest.
-
-## Permissions
-
-| Permission | Why |
-| --- | --- |
-| `storage`, `unlimitedStorage` | Save settings, trackers and the wallpaper |
-| `topSites`, `favicon` | Seed and display the shortcut tiles |
-| Host access to GitHub, LeetCode, Codeforces, HackerRank, CodeChef, kenkoooo.com and a GitHub contributions API | Fetch your public activity |
+Platform availability and returned activity data depend on each platform's current public endpoints and access rules. The extension does not guarantee that every platform will always return data.
 
 ## Project structure
 
-```
-portfolio-tracker/   new-tab page, popup, background worker, icons
-daily-planner/       companion planner extension
-```
+| File | Purpose |
+|---|---|
+| `manifest.json` | Manifest V3 metadata, permissions, toolbar popup, and New Tab override. |
+| `newtab.html` | New Tab dashboard markup and styles. |
+| `newtab.js` | Dashboard rendering, settings, platform data retrieval, and theme application. |
+| `popup.html` | Extension toolbar popup markup and visual styling. |
+| `popup.js` | Popup theme synchronization, widget toggles, visualization controls, and settings navigation. |
+| `widgets.js` | Dashboard widget rendering and behaviour. |
+| `layout.js` | Layout and widget configuration logic. |
+| `plan.js` | Daily Planner-related functionality. |
+| `presets.js` | Preset definitions used by the dashboard. |
+| `background.js` | Background service worker and message handling, including visualizer startup. |
+| `offscreen.html` | Offscreen document used for tab-audio processing. |
+| `offscreen.js` | Audio analysis for the music visualizer. |
 
-Plain HTML, CSS and JavaScript (Manifest V3). No build step, no dependencies.
+## Permissions
 
-## Disclaimer
+The manifest requests these Chrome permissions:
 
-Not affiliated with Google or any of the listed platforms. The new tab page imitates the look of Chrome's default page for personal use, and the "Google" logo is plain text.
+- `storage` — save settings, widget configuration, and cached data.
+- `unlimitedStorage` — allow the extension to retain its local dashboard data.
+- `search` — support browser search functionality.
+- `activeTab` and `tabCapture` — support user-initiated active-tab audio capture for the visualizer.
+- `offscreen` — process captured audio in an offscreen document.
 
-## License
+The extension also declares host access for the platform and API domains it uses, including GitHub, LeetCode, Codeforces, HackerRank, CodeChef, and the GitHub contributions API.
 
-MIT
+## Development notes
 
-<!---LeetCode Topics Start-->
-# LeetCode Topics
-## Array
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0034-find-first-and-last-position-of-element-in-sorted-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0034-find-first-and-last-position-of-element-in-sorted-array/) | Medium |
-| [1267-count-servers-that-communicate](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/1267-count-servers-that-communicate/) | Medium |
-| [2089-find-target-indices-after-sorting-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2089-find-target-indices-after-sorting-array/) | Easy |
-| [2104-sum-of-subarray-ranges](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2104-sum-of-subarray-ranges/) | Medium |
-| [2295-replace-elements-in-an-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2295-replace-elements-in-an-array/) | Medium |
-| [2778-sum-of-squares-of-special-elements](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2778-sum-of-squares-of-special-elements/) | Easy |
-| [2913-subarrays-distinct-element-sum-of-squares-i](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2913-subarrays-distinct-element-sum-of-squares-i/) | Easy |
-| [3693-climbing-stairs-ii](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3693-climbing-stairs-ii/) | Medium |
-## Enumeration
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [2778-sum-of-squares-of-special-elements](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2778-sum-of-squares-of-special-elements/) | Easy |
-## Math
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0013-roman-to-integer](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0013-roman-to-integer/) | Easy |
-| [0070-climbing-stairs](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0070-climbing-stairs/) | Easy |
-| [0319-bulb-switcher](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0319-bulb-switcher/) | Medium |
-| [3723-maximize-sum-of-squares-of-digits](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3723-maximize-sum-of-squares-of-digits/) | Medium |
-## Greedy
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3545-minimum-deletions-for-at-most-k-distinct-characters/) | Easy |
-| [3723-maximize-sum-of-squares-of-digits](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3723-maximize-sum-of-squares-of-digits/) | Medium |
-## Hash Table
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0013-roman-to-integer](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0013-roman-to-integer/) | Easy |
-| [2295-replace-elements-in-an-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2295-replace-elements-in-an-array/) | Medium |
-| [2913-subarrays-distinct-element-sum-of-squares-i](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2913-subarrays-distinct-element-sum-of-squares-i/) | Easy |
-| [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3545-minimum-deletions-for-at-most-k-distinct-characters/) | Easy |
-## Binary Indexed Tree
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [2913-subarrays-distinct-element-sum-of-squares-i](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2913-subarrays-distinct-element-sum-of-squares-i/) | Easy |
-## Segment Tree
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [2913-subarrays-distinct-element-sum-of-squares-i](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2913-subarrays-distinct-element-sum-of-squares-i/) | Easy |
-## String
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0013-roman-to-integer](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0013-roman-to-integer/) | Easy |
-| [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3545-minimum-deletions-for-at-most-k-distinct-characters/) | Easy |
-| [3863-minimum-operations-to-sort-a-string](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3863-minimum-operations-to-sort-a-string/) | Medium |
-## Binary Search
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0034-find-first-and-last-position-of-element-in-sorted-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0034-find-first-and-last-position-of-element-in-sorted-array/) | Medium |
-| [2089-find-target-indices-after-sorting-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2089-find-target-indices-after-sorting-array/) | Easy |
-## Sorting
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [2089-find-target-indices-after-sorting-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2089-find-target-indices-after-sorting-array/) | Easy |
-| [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3545-minimum-deletions-for-at-most-k-distinct-characters/) | Easy |
-## Linked List
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0021-merge-two-sorted-lists](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0021-merge-two-sorted-lists/) | Easy |
-## Recursion
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0021-merge-two-sorted-lists](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0021-merge-two-sorted-lists/) | Easy |
-## Depth-First Search
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [1267-count-servers-that-communicate](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/1267-count-servers-that-communicate/) | Medium |
-## Breadth-First Search
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [1267-count-servers-that-communicate](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/1267-count-servers-that-communicate/) | Medium |
-## Union-Find
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [1267-count-servers-that-communicate](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/1267-count-servers-that-communicate/) | Medium |
-## Matrix
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [1267-count-servers-that-communicate](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/1267-count-servers-that-communicate/) | Medium |
-## Counting
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [1267-count-servers-that-communicate](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/1267-count-servers-that-communicate/) | Medium |
-| [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3545-minimum-deletions-for-at-most-k-distinct-characters/) | Easy |
-## Dynamic Programming
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0070-climbing-stairs](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0070-climbing-stairs/) | Easy |
-| [3693-climbing-stairs-ii](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/3693-climbing-stairs-ii/) | Medium |
-## Memoization
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0070-climbing-stairs](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0070-climbing-stairs/) | Easy |
-## Simulation
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [2295-replace-elements-in-an-array](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2295-replace-elements-in-an-array/) | Medium |
-## Stack
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [2104-sum-of-subarray-ranges](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2104-sum-of-subarray-ranges/) | Medium |
-## Monotonic Stack
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [2104-sum-of-subarray-ranges](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/2104-sum-of-subarray-ranges/) | Medium |
-## Brainteaser
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0319-bulb-switcher](https://github.com/ArchitSharma132/Consistency_Tracker/tree/main/0319-bulb-switcher/) | Medium |
-<!---LeetCode Topics End-->
+- Edit the HTML, CSS, and JavaScript files directly; no compilation step is configured.
+- After changing extension files, return to `chrome://extensions` and reload the unpacked extension.
+- Test the New Tab dashboard and toolbar popup separately.
+- Check the browser DevTools console for runtime errors.
+- Test Light, Dark, and Custom themes, including the popup, after changing appearance settings.
+- Test widget visibility and visualization controls to ensure saved settings continue to work.
+- Audio capture should be started explicitly by the user from the Visualization List in the popup.
+
+## Troubleshooting
+
+**The New Tab page does not change**
+- Confirm the extension is enabled.
+- Reload the extension from `chrome://extensions`.
+- Open a fresh tab.
+
+**The popup or dashboard looks unchanged after editing**
+- Reload the unpacked extension.
+- Close and reopen the popup or refresh the New Tab page.
+
+**A platform heatmap is empty**
+- Check that the profile handle is correct.
+- Check the browser console and network access.
+- The platform may have changed its endpoint, response format, or access policy.
+
+**The visualizer does not start**
+- Start capture from the popup while the intended tab is active.
+- Check that Chrome permits tab capture and that the tab is producing audio.
+- Inspect the extension service worker and offscreen-document console for errors.
+
+## Compatibility
+
+- Chrome 116 or newer, as specified by `minimum_chrome_version` in `manifest.json`.
+- A Chromium browser with support for the Manifest V3 APIs used by this project.
+
+## Privacy and data
+
+Dashboard configuration is stored using Chrome's local extension storage. Platform activity data is retrieved from the remote services configured in the source code. Review the extension's permissions and source code before installing or distributing it. Do not add passwords, API secrets, or other sensitive credentials to the project files.
