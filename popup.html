@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{
+  --tint:23,25,31;--fg:#f4f5f8;--mut:#a3a9b5;--line:rgba(255,255,255,.13);
+  --glass:rgba(255,255,255,.075);--glass-strong:rgba(255,255,255,.12);
+  --accent:#d9dde6;--accent-rgb:217,221,230;--accent-ink:#17191f;
+  --font:"Google Sans",Roboto,Arial,sans-serif;--shadow:rgba(0,0,0,.34);--highlight:rgba(255,255,255,.12);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-width:340px;background:rgb(var(--tint))}
+body{width:360px;max-height:600px;overflow-y:auto;overscroll-behavior:contain;font:14px/1.4 var(--font);color:var(--fg);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card{position:relative;isolation:isolate;overflow:hidden;padding:17px 15px 13px;background:radial-gradient(ellipse at 90% 0%,rgba(var(--accent-rgb),.13),transparent 42%),linear-gradient(145deg,rgba(255,255,255,.035),transparent 48%)}
+.card:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.035),transparent 35%,rgba(var(--accent-rgb),.045));pointer-events:none}
+.top{display:flex;align-items:center;gap:11px;margin:0 1px 15px}
+.brand-icon,.iconbox{display:grid;place-items:center;flex:none;color:var(--accent);background:linear-gradient(145deg,var(--glass-strong),rgba(255,255,255,.025));border:1px solid var(--line);box-shadow:5px 5px 12px var(--shadow),-3px -3px 9px var(--highlight),inset 1px 1px 2px rgba(255,255,255,.08)}
+.brand-icon{width:40px;height:40px;border-radius:14px}
+.brand{flex:1;min-width:0}.brand strong{display:block;font-size:17px;font-weight:650;letter-spacing:-.35px}.brand small{display:block;margin-top:2px;color:var(--mut);font-size:11px;letter-spacing:.35px}
+.active{padding:5px 9px;border-radius:99px;color:#38d987;background:rgba(42,205,127,.12);border:1px solid rgba(42,205,127,.18);font-size:11px;font-weight:700}
+.status,.quick,.group{position:relative;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));box-shadow:8px 9px 20px var(--shadow),-4px -4px 13px var(--highlight),inset 1px 1px 1px rgba(255,255,255,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.status{padding:13px 13px 12px;margin-bottom:14px}
+.section-kicker{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.55px}
+.section-kicker:before{content:"";width:3px;height:15px;border-radius:4px;background:var(--accent);box-shadow:0 0 10px rgba(var(--accent-rgb),.45)}
+.status-count{display:flex;align-items:baseline;gap:8px;margin:7px 0 8px}.status-count strong{font-size:29px;line-height:1;font-weight:650;letter-spacing:-1px}.status-count span{font-size:13px;color:var(--mut)}
+.progress{display:flex;gap:4px;margin-bottom:7px}.progress i{height:4px;flex:1;border-radius:5px;background:rgba(127,133,145,.25)}.progress i.on{background:var(--accent);box-shadow:0 0 7px rgba(var(--accent-rgb),.3)}
+.status-note{color:var(--mut);font-size:11px}
+.custom-label{margin:0 1px 8px;color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.55px}
+.group{padding:2px 11px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:11px;width:100%;min-height:61px;padding:9px 1px;text-align:left;border-bottom:1px solid var(--line);transition:background .18s,transform .18s}
+.row:last-child{border-bottom:0}.row:hover{transform:translateY(-1px)}
+.iconbox{width:36px;height:36px;border-radius:12px}
+.row .t{flex:1;min-width:0}.row b{display:block;font-size:14px;font-weight:650}.row small{display:block;margin-top:2px;color:var(--mut);font-size:11px}
+.chev{flex:none;color:var(--mut);transition:transform .2s}.row[aria-expanded=true] .chev{transform:rotate(90deg)}
+.pan{margin:0 0 9px;padding:4px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.055);box-shadow:inset 2px 2px 6px var(--shadow),inset -1px -1px 4px var(--highlight)}
+.pan[hidden]{display:none}.it{display:flex;align-items:center;gap:12px;min-height:39px;border-bottom:1px solid var(--line)}.it:last-child{border-bottom:0}.it .n{flex:1;min-width:0}.it .n span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it small{display:block;color:var(--mut);font-size:11px}
+.sw{appearance:none;width:36px;height:21px;border-radius:14px;background:rgba(120,125,135,.28);border:1px solid var(--line);position:relative;cursor:pointer;margin:0;transition:background .18s;flex:none;box-shadow:inset 2px 2px 4px rgba(0,0,0,.18)}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:linear-gradient(145deg,#fff,#c8cbd2);box-shadow:1px 2px 4px rgba(0,0,0,.25);transition:transform .18s}.sw:checked{background:var(--accent)}.sw:checked:after{transform:translateX(15px);background:var(--accent-ink)}
+.mini{padding:4px 9px;border-radius:99px;background:var(--glass-strong);border:1px solid var(--line);font-size:11px}.mini:hover{background:var(--accent);color:var(--accent-ink)}.btns{display:flex;gap:5px;flex:none}.st{color:var(--mut);font-size:11px;padding:4px 0 7px;min-height:20px}.empty{color:var(--mut);font-size:12px;padding:9px 0}
+.quick{padding:11px 12px;margin-bottom:12px}.quick-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:14px;font-weight:650}.quick-head svg{color:var(--accent)}.quick-head .spacer{flex:1}.quick-row{display:flex;align-items:center;justify-content:space-between;min-height:29px;color:var(--mut);font-size:11px}.value{color:var(--fg)}.pill{padding:3px 8px;border-radius:99px;background:rgba(var(--accent-rgb),.16);border:1px solid rgba(var(--accent-rgb),.2);color:var(--accent);font-size:10px;font-weight:650}
+.go{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:2px;padding:13px;border-radius:15px;position:relative;font-weight:650;font-size:14px;color:var(--accent-ink);background:linear-gradient(135deg,var(--accent),rgba(var(--accent-rgb),.78));border:1px solid rgba(255,255,255,.25);box-shadow:5px 6px 13px var(--shadow),-3px -3px 9px var(--highlight),inset 1px 1px 1px rgba(255,255,255,.35);transition:transform .18s,filter .18s,box-shadow .18s}
+.go:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:7px 8px 16px var(--shadow),-3px -3px 10px var(--highlight)}.go:active{transform:translateY(1px);box-shadow:inset 3px 3px 7px rgba(0,0,0,.18)}.go .arr{position:absolute;right:14px}
+.foot{margin-top:11px;text-align:center;color:var(--mut);font-size:9px;letter-spacing:1px}
+/* Warm cream + white plain light theme. */
+html[data-theme=light]{color-scheme:light;--tint:244,240,232;--fg:#292722;--mut:#77736c;--line:rgba(93,78,58,.13);--glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.76);--accent:#b58d5d;--accent-rgb:181,141,93;--accent-ink:#fffdf9;--shadow:rgba(101,83,59,.13);--highlight:rgba(255,255,255,.8)}
+html[data-theme=light] .card{background:radial-gradient(ellipse at 90% 0%,rgba(255,255,255,.8),transparent 48%),linear-gradient(145deg,#f5f0e8,#eee8de)}
+html[data-theme=light] .status,html[data-theme=light] .quick,html[data-theme=light] .group{background:linear-gradient(145deg,rgba(255,255,255,.83),rgba(255,255,255,.46))}
+html[data-theme=light] .pan{background:rgba(255,255,255,.35)}
+/* Charcoal, soft grey, white and black plain dark theme. */
+html[data-theme=dark]{color-scheme:dark;--tint:22,24,29;--fg:#f4f5f7;--mut:#a5aab3;--line:rgba(255,255,255,.11);--glass:rgba(255,255,255,.065);--glass-strong:rgba(255,255,255,.105);--accent:#e2e5eb;--accent-rgb:226,229,235;--accent-ink:#17191e;--shadow:rgba(0,0,0,.42);--highlight:rgba(255,255,255,.07)}
+html[data-theme=dark] .card{background:radial-gradient(ellipse at 90% 0%,rgba(255,255,255,.075),transparent 45%),linear-gradient(145deg,#1d2026,#15171c)}
+html[data-theme=dark] .status,html[data-theme=dark] .quick,html[data-theme=dark] .group{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035))}
+html[data-theme=dark] .pan{background:rgba(0,0,0,.16)}
+/* Custom theme uses the exact chosen accent colour. */
+html[data-theme=custom]{color-scheme:dark}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="card">
+  <header class="top">
+    <div class="brand-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></div>
+    <div class="brand"><strong>Portfolio Tracker</strong><small>YOUR WORKSPACE CONTROL</small></div>
+    <span class="active">● ACTIVE</span>
+  </header>
+  <section class="status" aria-label="Workspace status">
+    <div class="section-kicker">WORKSPACE STATUS</div>
+    <div class="status-count"><strong id="widgetCount">0</strong><span>widgets configured</span></div>
+    <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <div class="status-note">Your dashboard is ready to customize.</div>
+  </section>
+  <div class="custom-label">CUSTOMIZATION</div>
+  <button class="row" id="dm" aria-expanded="false" aria-controls="dmp">
+    <span class="iconbox"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+    <span class="t"><b>Display Mode</b><small>Control visible dashboard widgets</small></span>
+    <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </button>
+  <div class="pan" id="dmp" hidden></div>
+  <div class="group">
+    <button class="row" id="vz" aria-expanded="false" aria-controls="vzp">
+      <span class="iconbox"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></span>
+      <span class="t"><b>Visualization List</b><small>Manage audio visualization sources</small></span>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+    <div class="pan" id="vzp" hidden></div>
+  </div>
+  <section class="quick">
+    <div class="quick-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>Quick access<span class="spacer"></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-5 2v4"/></svg></div>
+    <div class="quick-row"><span>Appearance</span><span class="pill" id="themeName">Dark</span></div>
+    <div class="quick-row"><span>Widget management</span><span class="value" id="widgetSummary">0 widgets</span></div>
+  </section>
+  <button class="go" id="s"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2m4 0h10M14 5v4M8 15v4"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Open Settings<svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+  <footer class="foot">PORTFOLIO TRACKER · CONTROL CENTER</footer>
+</div>
+<script src="popup.js"></script>
+</body></html>

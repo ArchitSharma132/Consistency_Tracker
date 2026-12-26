@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAj3laJ5XCgUzOgljJW8UtqdM6CB4i3VbVAhqmee5QegNUNVxSSgokLie4aVYIDtBEXMyq/Dk9yjDx51px8hyxf9xjZDPl4v26Js9Oxq0KAzuIJPj5FRt+8dRI8M2Beq3sn7bw+OalTASZvLXCY1JLwh1uG/Dx46+/qOK0x4OZEuYphGZSInsWo4NCc++35r8uJuCmvqkddWdYroP/khapSU4Iz8sO4DtgLDKH7hxTxhFqAOVNdxLveUslimIqHK5NlH/u3ZAOZw9jpPvchl4isrI5JAx3I4pKOHcMphVmTwfkujBtpHCI37JGrmRUrgZMVFKEa5vYqBc7EEDt9wX9OQIDAQAB",
+  "name": "Portfolio Tracker",
+  "version": "1.2.0",
+  "description": "Personal activity heatmaps with automatic, custom API/DOM, and browser-cookie authenticated tracking.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "search",
+    "activeTab",
+    "tabCapture",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://github-contributions-api.jogruber.de/*",
+    "https://leetcode.com/*",
+    "https://codeforces.com/*",
+    "https://www.hackerrank.com/*",
+    "https://www.codechef.com/*",
+    "https://kenkoooo.com/*",
+    "https://tryhackme.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Portfolio Tracker"
+  },
+  "minimum_chrome_version": "116",
+  "optional_host_permissions": [
+    "<all_urls>"
+  ]
+}
