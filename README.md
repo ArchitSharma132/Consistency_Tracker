@@ -1,128 +1,168 @@
 # Portfolio Tracker
 
-A Chrome extension that turns the browser's New Tab page into a personal progress dashboard. It can display contribution-style activity heatmaps for coding and productivity platforms, alongside configurable widgets and a music visualizer.
+A customizable Chrome New Tab dashboard that brings coding, learning, and personal progress into one place. It combines contribution-style activity heatmaps, a daily planner, and productivity widgets.
 
-This project uses **Manifest V3** and vanilla HTML, CSS, and JavaScript. There is no build step or package installation required.
+**Version:** 1.2.0  
+**Platform:** Chrome / Chromium (Manifest V3; minimum Chrome version 116)  
+**Project Type:** Browser Extension
+
+---
 
 ## Features
 
-- **New Tab dashboard** — replaces Chrome's New Tab page with the Portfolio Tracker dashboard.
-- **Activity heatmaps** — connect supported coding platforms and view activity over time.
-- **Supported activity sources**:
-  - GitHub
-  - LeetCode
-  - Codeforces
-  - HackerRank
-  - CodeChef
-  - AtCoder
-  - Manual/custom entries
-- **Configurable widgets** — show or hide dashboard widgets, including the tracker, Daily Planner, search, shortcuts, quick links, link cards, clock, quotes, notes, timer, text, image, embed, and music visualizer widgets.
-- **Appearance settings** — choose Light, Dark, or Custom theme, adjust the custom accent, and choose a font.
-- **Popup controls** — manage widget visibility and music-visualizer options from the extension toolbar popup.
-- **Music visualizer** — optionally capture the active tab's audio and display frequency data in the visualizer widget.
-- **Local settings** — configuration is stored with `chrome.storage.local`.
+- Track daily activity across multiple websites in one dashboard.
+- View activity in contribution-style calendar heatmaps.
+- Use built-in integrations or add custom websites.
+- Manually record activity when automatic tracking is unavailable.
+- Organize routines and completion status with the Daily Planner.
+- Customize themes, wallpaper, fonts, layout, and widget arrangement.
+- Add widgets such as search, shortcuts, notes, clock, timer, quotes, images, embeds, and music visualization.
 
-## Popup appearance
+## Supported Platforms
 
-The extension popup uses a soft glass / neumorphic design:
+Dedicated integrations are included for:
 
-- Translucent, blurred panels and subtle borders.
-- Raised icon containers and tactile controls.
-- Restrained hover, pressed, expand/collapse, and toggle transitions.
-- Theme-aware styling:
-  - **Light:** cream, warm white, and soft beige shadows.
-  - **Dark:** graphite, grey, white, and black.
-  - **Custom:** uses the accent colour selected in the extension's appearance settings.
+| Platform | Tracked Activity |
+|---|---|
+| GitHub | Contribution activity |
+| LeetCode | Submission calendar and solved count |
+| Codeforces | Accepted submissions by day |
+| HackerRank | Profile submission history |
+| CodeChef | Daily submission statistics |
+| AtCoder | Accepted submissions through the AtCoder Problems API |
+| TryHackMe | Public profile activity data |
 
-The popup follows the saved appearance and font settings used by the New Tab dashboard.
+> **Note:** Integration availability depends on each platform's profile visibility, endpoints, rate limits, and service changes. These are community integrations, not official partnerships.
 
-## Installation (Chrome)
+## Universal Activity Tracker
+
+Use the Universal Tracker for websites without a dedicated integration.
+
+It can:
+
+1. Attempt to discover dates and activity counts from profile HTML and embedded JSON.
+2. Read a custom JSON API endpoint when one is provided.
+3. Extract activity from calendar elements using CSS selectors and HTML attributes.
+
+**To add a new website:**
+
+1. Open **Settings → Platforms**.
+2. Enter the profile URL.
+3. Choose a label and color.
+4. Add the platform.
+5. Expand Universal Tracker settings if additional configuration is needed.
+6. Grant the requested site permission in Chrome and refresh the tracker.
+
+### Custom API / DOM Mapping
+
+- **JSON API:** Enter an endpoint that returns JSON, then specify the JSON path and the date/count fields that identify each activity record.
+- **DOM Selector:** Enter a CSS selector for each calendar cell and the attributes containing its date and activity count.
+- **Automatic Discovery:** Leave optional mappings blank to let automatic discovery try to identify the data.
+
+> The generic parser reads fetched HTML; it does not execute a website's JavaScript. Client-rendered calendars may therefore require an underlying JSON API or a dedicated integration.
+
+## Signed-in Websites and Cookies
+
+Custom profile and API requests use `credentials: "include"`. This allows Chrome to attach existing cookies for the requested origin when browser and website policies permit it.
+
+The extension does not read, display, or store cookie values through the Chrome Cookies API.
+
+Cookie support does not bypass website security. Requests may still fail because of:
+
+- CORS restrictions.
+- SameSite or third-party-cookie rules.
+- CSRF requirements.
+- Rate limits or bot checks.
+- CAPTCHAs or private endpoints.
+
+**Security:** Do not enter passwords, session cookies, or secret tokens in custom settings.
+
+## Installation
 
 1. Download and extract the project ZIP.
 2. Open `chrome://extensions` in Chrome.
-3. Turn on **Developer mode**.
-4. Select **Load unpacked**.
-5. Choose the extracted `portfolio-tracker-updated` project folder — the folder containing `manifest.json`.
-6. Open a new tab to view the dashboard.
-7. Select the Portfolio Tracker toolbar icon to open the popup.
+3. Enable **Developer mode**.
+4. Click **Load unpacked**.
+5. Select the extracted project folder containing `manifest.json`.
+6. Open a new tab to use Portfolio Tracker.
 
-When installing an updated copy, open `chrome://extensions`, use the extension's **Reload** control, and refresh any open New Tab page.
+To apply code changes during development, return to `chrome://extensions`, click the extension's **Reload** button, and open a new tab.
 
-## First-time setup
+## Using the Dashboard
 
-1. Open a new tab.
-2. Open the dashboard's settings.
-3. Add the accounts or profile handles you want to track.
-4. Choose a theme and accent/font preferences.
-5. Arrange and configure the widgets you want to use.
+- Add supported profile URLs in the platform settings.
+- Add a manual tracker for activity you want to enter yourself.
+- Use each tracker's refresh/sync control to update its activity.
+- Open the layout/customization controls to arrange widgets and change appearance.
+- Use the Daily Planner to create routines, navigate dates, and mark tasks complete.
+- Save and apply layout presets to switch dashboard arrangements.
 
-Platform availability and returned activity data depend on each platform's current public endpoints and access rules. The extension does not guarantee that every platform will always return data.
+## Data, Privacy, and Permissions
 
-## Project structure
+The extension uses `chrome.storage.local` for:
+
+- Settings and preferences.
+- Cached activity data.
+- Planner routines and completion status.
+- Widget data.
+
+Activity requests are made to the relevant platform or custom-site endpoints. Custom websites require host access, which Chrome may prompt for when a site is added.
+
+The manifest declares permissions for storage, unlimited storage, search, active tabs, tab capture, and offscreen documents, along with host permissions for supported services.
+
+Optional access to other sites is requested for custom tracking. Review permission prompts and only add websites you trust.
+
+## Project Structure
 
 | File | Purpose |
 |---|---|
-| `manifest.json` | Manifest V3 metadata, permissions, toolbar popup, and New Tab override. |
-| `newtab.html` | New Tab dashboard markup and styles. |
-| `newtab.js` | Dashboard rendering, settings, platform data retrieval, and theme application. |
-| `popup.html` | Extension toolbar popup markup and visual styling. |
-| `popup.js` | Popup theme synchronization, widget toggles, visualization controls, and settings navigation. |
-| `widgets.js` | Dashboard widget rendering and behaviour. |
-| `layout.js` | Layout and widget configuration logic. |
-| `plan.js` | Daily Planner-related functionality. |
-| `presets.js` | Preset definitions used by the dashboard. |
-| `background.js` | Background service worker and message handling, including visualizer startup. |
-| `offscreen.html` | Offscreen document used for tab-audio processing. |
-| `offscreen.js` | Audio analysis for the music visualizer. |
-
-## Permissions
-
-The manifest requests these Chrome permissions:
-
-- `storage` — save settings, widget configuration, and cached data.
-- `unlimitedStorage` — allow the extension to retain its local dashboard data.
-- `search` — support browser search functionality.
-- `activeTab` and `tabCapture` — support user-initiated active-tab audio capture for the visualizer.
-- `offscreen` — process captured audio in an offscreen document.
-
-The extension also declares host access for the platform and API domains it uses, including GitHub, LeetCode, Codeforces, HackerRank, CodeChef, and the GitHub contributions API.
-
-## Development notes
-
-- Edit the HTML, CSS, and JavaScript files directly; no compilation step is configured.
-- After changing extension files, return to `chrome://extensions` and reload the unpacked extension.
-- Test the New Tab dashboard and toolbar popup separately.
-- Check the browser DevTools console for runtime errors.
-- Test Light, Dark, and Custom themes, including the popup, after changing appearance settings.
-- Test widget visibility and visualization controls to ensure saved settings continue to work.
-- Audio capture should be started explicitly by the user from the Visualization List in the popup.
+| `manifest.json` | Extension metadata, permissions, and New Tab override. |
+| `newtab.html` / `newtab.js` | Main dashboard, tracker integrations, and universal parser. |
+| `widgets.js` | Widget rendering and behavior. |
+| `layout.js` | Layout editor and widget arrangement. |
+| `presets.js` | Dashboard layout presets. |
+| `plan.js` | Daily Planner routines and completion tracking. |
+| `background.js` | Manifest V3 service worker and message coordination. |
+| `popup.html` / `popup.js` | Extension toolbar popup. |
+| `offscreen.html` / `offscreen.js` | Offscreen audio analysis for music visualization. |
+| `UNIVERSAL-TRACKER-GUIDE.md` | Additional guide to custom tracking. |
 
 ## Troubleshooting
 
-**The New Tab page does not change**
-- Confirm the extension is enabled.
-- Reload the extension from `chrome://extensions`.
-- Open a fresh tab.
+| Issue | Possible Solution |
+|---|---|
+| No activity found | Check the profile URL, sign-in state, site permission, and whether activity data is present in the fetched page/API response. |
+| API error | Confirm the endpoint returns JSON, the API host is permitted, and authentication/CORS requirements are satisfied. |
+| Calendar not detected | Try a JSON endpoint or configure the correct CSS selector and date/count attributes. |
+| Signed-in data unavailable | Existing cookies may not be sent due to browser privacy settings, CORS, SameSite, or site security requirements. |
+| New Tab not replaced | Ensure the extension is enabled, reload it, and check that the selected folder contains `manifest.json` at its root. |
+| Built-in integration fails | The service may have changed its API, privacy settings, or rate limits. |
 
-**The popup or dashboard looks unchanged after editing**
-- Reload the unpacked extension.
-- Close and reopen the popup or refresh the New Tab page.
+## Limitations
 
-**A platform heatmap is empty**
-- Check that the profile handle is correct.
-- Check the browser console and network access.
-- The platform may have changed its endpoint, response format, or access policy.
+- Universal tracking is best-effort and may need site-specific configuration.
+- Custom API mapping expects JSON.
+- DOM extraction requires the relevant elements to exist in fetched HTML.
+- The extension does not bypass authentication, CAPTCHA, bot detection, or access controls.
+- Activity metrics can differ between platforms.
 
-**The visualizer does not start**
-- Start capture from the popup while the intended tab is active.
-- Check that Chrome permits tab capture and that the tab is producing audio.
-- Inspect the extension service worker and offscreen-document console for errors.
+## Development and Contributions
 
-## Compatibility
+The project uses:
 
-- Chrome 116 or newer, as specified by `minimum_chrome_version` in `manifest.json`.
-- A Chromium browser with support for the Manifest V3 APIs used by this project.
+- JavaScript
+- HTML and CSS
+- Chrome Extension Manifest V3 APIs
+- Fetch API
+- DOMParser
+- `chrome.storage.local`
 
-## Privacy and data
+When adding an integration:
 
-Dashboard configuration is stored using Chrome's local extension storage. Platform activity data is retrieved from the remote services configured in the source code. Review the extension's permissions and source code before installing or distributing it. Do not add passwords, API secrets, or other sensitive credentials to the project files.
+1. Identify the profile URL.
+2. Locate a reliable activity source.
+3. Normalize records to daily counts.
+4. Handle missing profiles and request failures.
+5. Include sanitized test data.
+
+**Contribution guidelines:** Never commit credentials, cookies, or private tokens.
